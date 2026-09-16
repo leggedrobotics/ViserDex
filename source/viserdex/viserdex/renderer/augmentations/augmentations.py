@@ -98,8 +98,7 @@ class ClusteredSplatNoiseAugmentation(NoiseAugmentation):
                 noisy_data = self._apply_noise_per_cluster(data)
             else:
                 noisy_data = self._noise_cfg.func(data, self._noise_cfg)
-            data[cluster_masks_key] = noisy_data[cluster_masks_key]
-            splats[key] = data
+            splats[key] = torch.where(cluster_masks_key, noisy_data, data)
         return splats
 
 
